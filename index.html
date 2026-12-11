@@ -820,6 +820,25 @@ body{ font-size:17px; line-height:1.7; }
 .faq-item summary::after{ content:"+"; flex-shrink:0; font-family:var(--mono); font-size:1.2rem; color:var(--sky-bright); transition:transform .3s var(--ease); }
 .faq-item[open] summary::after{ transform:rotate(45deg); }
 .faq-item p{ padding:0 0 20px; color:var(--text-dim); font-size:.98rem; line-height:1.7; max-width:760px; }
+/* ---------- Video: control de obra (embed + enlace propio /video/control-de-obra/) ---------- */
+.oc-video{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(22px,3.5vw,48px); align-items:center; margin:0 0 clamp(44px,6vw,72px); }
+@media (max-width:900px){ .oc-video{ grid-template-columns:1fr; } }
+.oc-video-frame{ position:relative; aspect-ratio:16/9; border:1px solid var(--line-strong); border-radius:4px; overflow:hidden; background:#000; box-shadow:0 40px 90px -45px rgba(43,177,242,.55); }
+.oc-video-frame video, .oc-video-frame img{ position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; }
+.oc-video-frame video{ object-fit:contain; background:#000; }
+.oc-video-play{ position:absolute; inset:0; border:0; cursor:pointer; background:linear-gradient(180deg, rgba(6,15,31,0) 50%, rgba(6,15,31,.6)); display:flex; align-items:center; justify-content:center; }
+.oc-video-play .pb{ width:clamp(62px,7vw,86px); height:clamp(62px,7vw,86px); border-radius:50%; background:var(--sky); display:grid; place-items:center; box-shadow:0 0 0 10px rgba(43,177,242,.22), 0 18px 50px -10px rgba(43,177,242,.8); transition:transform .4s var(--ease), background .3s; }
+.oc-video-play .pb svg{ width:36%; height:36%; margin-left:7%; fill:var(--navy-deep); }
+.oc-video-play:hover .pb{ transform:scale(1.07); background:var(--sky-bright); }
+.oc-video-play .dur{ position:absolute; left:16px; bottom:14px; font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text); background:rgba(6,15,31,.75); border:1px solid var(--line-strong); padding:5px 9px; border-radius:2px; }
+.oc-video-copy .eyebrow{ display:block; margin-bottom:12px; }
+.oc-video-copy h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(1.6rem,3.2vw,2.2rem); line-height:1.05; letter-spacing:.02em; margin-bottom:14px; }
+.oc-video-copy p{ color:var(--text-dim); margin-bottom:22px; }
+.oc-video-links{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.oc-video-links button.btn{ background:transparent; color:var(--text); font-family:var(--mono); cursor:pointer; }
+.oc-video-links .btn svg{ width:15px; height:15px; }
+.oc-video-toast{ font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--sky-bright); opacity:0; transition:opacity .3s; }
+.oc-video-toast.show{ opacity:1; }
 </style>
 </head>
 <body>
@@ -1161,6 +1180,26 @@ body{ font-size:17px; line-height:1.7; }
       <p class="section-label"><span class="num">05</span> <span data-en="Civil works">Obras civiles</span></p>
       <h2 data-en="Documentation &amp; <em>analysis</em> of civil works with drones">Documentación y <em>análisis</em> de obras civiles con drones</h2>
       <p class="section-intro" data-en="Drone inspection and documentation of construction sites: periodic flights and ground capture on one platform, with geodetic control: every stage of the work documented, measured and comparable date against date, from pre-mobilization to interior details. Pick a stage to see real examples.">Inspección y documentación de obras con drones: vuelos periódicos y captura terrestre en una misma plataforma, con control geodésico: cada etapa de la obra documentada, medida y comparable fecha contra fecha, desde la pre-movilización hasta los detalles interiores. Selecciona una etapa para ver ejemplos reales.</p>
+    </div>
+
+    <div class="oc-video reveal">
+      <div class="oc-video-frame" id="ocVideo">
+        <img src="assets/video/control-de-obra-poster.jpg" alt="Video: control de obra civil con drones, TopDrone Consultants" loading="lazy" width="1920" height="1080">
+        <button class="oc-video-play" type="button" aria-label="Reproducir video">
+          <span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z"/></svg></span>
+          <span class="dur">▶ 2:13</span>
+        </button>
+      </div>
+      <div class="oc-video-copy">
+        <span class="eyebrow" data-en="Video · 2 minutes">Video · 2 minutos</span>
+        <h3 data-en="Civil works control, in 10 steps">Control de obra civil, en 10 pasos</h3>
+        <p data-en="Scheduled flights, measurable orthomosaics, earthworks, elevation maps, plans over the map, 360° panoramas, facades and field walkthroughs: everything your team needs in one platform.">Vuelos programados, ortomosaicos medibles, movimiento de tierra, mapas de elevación, planos sobre el mapa, panorámicas 360°, fachadas y recorridos de campo: todo lo que su equipo necesita, en una sola plataforma.</p>
+        <div class="oc-video-links">
+          <a class="btn btn-ghost" href="/video/control-de-obra/"><span data-en="Open video page">Abrir página del video</span> →</a>
+          <button class="btn btn-ghost" type="button" id="ocVideoShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span data-en="Share">Compartir</span></button>
+          <span class="oc-video-toast" id="ocVideoToast" role="status" aria-live="polite" data-en="Link copied">Enlace copiado</span>
+        </div>
+      </div>
     </div>
 
     <div class="method-strip stagger reveal">
@@ -1888,6 +1927,29 @@ body{ font-size:17px; line-height:1.7; }
     };
     draw();
   }
+})();
+</script>
+<script>
+/* Video control de obra: carga el MP4 solo al hacer clic (la página sigue liviana) */
+(function(){
+  var box = document.getElementById('ocVideo'); if(!box) return;
+  var btn = box.querySelector('.oc-video-play');
+  btn.addEventListener('click', function(){
+    var v = document.createElement('video');
+    v.controls = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'auto';
+    v.poster = 'assets/video/control-de-obra-poster.jpg';
+    v.src = 'assets/video/control-de-obra.mp4';
+    box.innerHTML = ''; box.appendChild(v);
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+  });
+  var share = document.getElementById('ocVideoShare'), toast = document.getElementById('ocVideoToast'),
+      url = 'https://topdroneconsultants.com/video/control-de-obra/';
+  share.addEventListener('click', function(){
+    if(navigator.share){ navigator.share({title:'Control de obra civil con drones · TopDrone', url:url}).catch(function(){}); return; }
+    function done(){ toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ prompt('Copia este enlace:', url); });
+    else prompt('Copia este enlace:', url);
+  });
 })();
 </script>
 </body>
